@@ -7,6 +7,8 @@ description: "Research the real competition and set a bar to outclass it: identi
 
 Beat the best without becoming a clone.
 
+Invocation carries `zh`: every reply to the user is in Chinese; artifacts too, unless the brief sets another language.
+
 ## Process
 
 1. **Name the category and 2–4 defining competitors** — the defaults a real user would compare against, plus any the brief names.

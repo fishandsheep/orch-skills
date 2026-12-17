@@ -8,7 +8,7 @@
 
 | 技能 | 用法 | 作用 |
 |---|---|---|
-| **orch**（主技能） | `orch` | 全流程直调：brief → takeover → outclass（可选）→ ship → review，每步产出可编辑产物 |
+| **orch**（主技能） | `orch [step] [zh]` | 全流程直调：brief → takeover → outclass（可选）→ ship → review，每步产出可编辑产物 |
 | **orch-ask** | `orch-ask` | 运行前访谈：目标、步骤取舍、竞品、权限、环境、产物语言/详略 → `orch/00-brief.md` |
 | **orch-takeover** | `orch-takeover` | 接手摸底：读 handoff → 亲自验证基线（构建/测试/环境）→ `orch/01-state.md` |
 | **orch-outclass** | `orch-outclass` | 竞品超越：调研最优竞品 → 对比表 → match / exceed / keep-unique → `orch/02-competition.md` |
@@ -27,7 +27,15 @@ orch/03-tasks.md        # 执行：活的任务表（状态/证据），随时�
 orch/04-review.md       # 收尾：发现/处置/证据，可重开任何发现
 ```
 
-完整流水线：`orch`（每步之间问「继续 / 先调产物 / 跳过」）；单步直调任意技能；`orch-ask` 先行可自定义一切。
+## 运行方式
+
+| 命令 | 行为 |
+|---|---|
+| `orch` | 默认一口气跑完全流程，步间不停顿（仅在基线红灯或验证失败时停下） |
+| `orch step` | 逐步暂停：每步完成后问「继续 / 先调产物 / 跳过」；任意时刻输入 `down`，剩余步骤一次性跑完，不再暂停 |
+| `<任意命令> zh` | 所有回复均为中文，六个命令通用，如 `orch zh`、`orch-ship zh`（产物文件默认中文，brief 另有设定时以 brief 为准） |
+
+单步直调任意技能（`orch-ask` / `orch-takeover` / `orch-outclass` / `orch-ship` / `orch-review`）；`orch-ask` 先行可自定义一切。
 
 ## 安装
 

@@ -1,6 +1,6 @@
 ---
 name: orch
-description: "Run the full takeover-to-production pipeline on a project: brief → takeover → outclass (optional) → ship → review. Each step writes a reviewable Markdown artifact under orch/ that the user can tweak before the next step reads it. Use when the user says to run the whole orchestrator flow end to end, \"boil the ocean\", or take a project from handoff to production-ready in one go."
+description: "Run the full takeover-to-production pipeline on a project: brief → takeover → outclass (optional) → ship → review. Runs straight through with no pauses by default; append `step` to pause after each step for artifact review (\"down\" at any pause finishes the rest in one go), and `zh` for Chinese replies. Each step writes a Markdown artifact under orch/ that the user can tweak. Use when the user says to run the whole orchestrator flow end to end, \"boil the ocean\", or take a project from handoff to production-ready in one go."
 ---
 
 # Orchestrator pipeline
@@ -19,10 +19,15 @@ Every step writes one plain-Markdown file under `orch/` in the project. The user
 | `orch/03-tasks.md` | `orch-ship` | live task table, driven to done |
 | `orch/04-review.md` | `orch-review` | findings, dispositions, fix evidence |
 
+## Arguments
+
+- `step` — without it the pipeline runs straight through: no pauses between steps; stop only on a red baseline or a failed verification. With it: pause after each step's summary and ask continue / adjust the artifact / skip. `down` from the user at any pause — or mid-step — finishes the remaining steps in one straight-through run.
+- `zh` — every reply to the user is in Chinese (summaries, questions, reports); artifacts too, unless the brief sets another language. Works on every orch command.
+
 ## Process
 
 1. **Brief first.** Read `orch/00-brief.md` if it exists. If not, either run `orch-ask` (full interview) or write a minimal brief from what the user has told you — say which you did.
-2. **Run the enabled steps in order** (the brief lists them; default all four). For each: load the step skill, do the work, write the artifact, give the user a short summary, and ask: continue / adjust the artifact / skip. If the user said "straight through", only stop on a red baseline or a failed verification.
+2. **Run the enabled steps in order** (the brief lists them; default all four). For each: load the step skill, do the work, write the artifact, give the user a short summary.
 3. **Honor edits.** Adjust downstream steps to an edited artifact; never silently overwrite user changes.
 4. **Close.** `handoff.md` reflects the shipped state; report with paths to all artifacts.
 

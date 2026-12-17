@@ -7,6 +7,8 @@ description: "Drive a project to its finish line: maintain a task table, loop ea
 
 Production-ready: functional end-to-end, clean, secure — for real users, not a demo. You may challenge existing decisions, remove low-value code, and refactor, with judgment and a recorded reason (the brief grants or limits this).
 
+Invocation carries `zh`: every reply to the user is in Chinese; artifacts too, unless the brief sets another language.
+
 ## Process
 
 1. **Task table** — read `orch/03-tasks.md` if it exists; else create it from the brief's goal (and `orch/02-competition.md` if present). Columns: task / done-looks-like / verification / status.

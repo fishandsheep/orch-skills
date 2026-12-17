@@ -7,6 +7,8 @@ description: "Close the quality loop: run the code-review skill (standards + spe
 
 Turns a review from a report into a quality gate. The reviewing itself is delegated to the `code-review` skill.
 
+Invocation carries `zh`: every reply to the user is in Chinese; artifacts too, unless the brief sets another language.
+
 ## Process
 
 1. **Run `code-review`** on the fixed point the work started from. No spec? Use the brief's goal as the spec and say so.

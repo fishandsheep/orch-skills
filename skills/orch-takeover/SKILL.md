@@ -7,6 +7,8 @@ description: "Take over a project: read the handoff trail, verify claims against
 
 Ground truth before change. Bad takeovers "fix" what was already fixed.
 
+Invocation carries `zh`: every reply to the user is in Chinese; artifacts too, unless the brief sets another language.
+
 ## Process
 
 1. **Read the trail** — `handoff.md`, `TODO`/`NOTES`, recent `git log`, open PRs and issues. Extract: what was being built, claimed-done vs claimed-verified, known gaps, don't-revert decisions.

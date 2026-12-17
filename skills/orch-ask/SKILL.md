@@ -7,6 +7,8 @@ description: "Interview the user to shape an orch pipeline run: goal and finish 
 
 A focused interview that turns "make it production-ready" into a brief the pipeline can follow. Ask with the question tool where available — options plus a free-text escape; batch related questions; skip anything the user already answered.
 
+Invocation carries `zh`: every reply to the user is in Chinese; artifacts too, unless the brief sets another language.
+
 ## Questions (defaults in parentheses)
 
 1. **Goal** — what does "done" mean for this project? (production-ready: functional end-to-end, clean, secure, real users)
